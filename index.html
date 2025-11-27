@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recanto dos Machados</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffae00; /* Light sand color */
+        }
+        /* Custom scrollbar for better aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffae00;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="bg-orange-600 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-white">
+                Recanto dos Machados
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#suites" class="text-white hover:text-white-200 transition duration-300 font-medium">Suítes</a>
+                <a href="#reservas" class="text-white hover:text-white-200 transition duration-300 font-medium">Reservas</a>
+                <a href="#contato" class="text-white hover:text-white-200 transition duration-300 font-medium">Contato</a>
+            </nav>
+            <button id="menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobile-menu" class="hidden bg-blue-700 md:hidden z-40 shadow-xl">
+        <a href="#suites" class="block px-4 py-2 text-white hover:bg-white-600 transition duration-300">Suítes</a>
+        <a href="#reservas" class="block px-4 py-2 text-white hover:bg-white-600 transition duration-300">Reservas</a>
+        <a href="#contato" class="block px-4 py-2 text-white hover:bg-white-600 transition duration-300">Contato</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gray-100 py-16 md:py-24 text-center shadow-inner">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-grayS-800 mb-4">
+                Seu Paraíso Pessoal na Beira da Praia
+            </h2>
+            <p class="text-lg text-gray-600 mb-8">
+                Desfrute do sol, do mar e do conforto das nossas suítes exclusivas. A hospitalidade do Recanto espera por você!
+            </p>
+            <a href="#reservas" class="inline-block bg-orange-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-orange-700 transition duration-300 transform hover:scale-105">
+                Verificar Disponibilidade
+            </a>
+        </div>
+    </section>
+
+    <!-- Suites Gallery Section -->
+    <section id="suites" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-black-800 text-center mb-12">Nossas Suítes Aconchegantes</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Suite Mar -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/81C7D4/ffffff?text=Su%C3%ADte+Mar" onerror="this.src='https://placehold.co/600x400/81C7D4/ffffff?text=Su%C3%ADte+Mar'" alt="Foto da Suíte Mar com vista para o mar" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-black-700 mb-2">Suíte Mar</h3>
+                    <p class="text-gray-600 mb-4">A suíte ideal para famílias, com uma vista espetacular do mar.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-green-600">Acomoda 4 Pessoas</span>
+                        <a href="#reservas" class="text-blue-600 hover:text-blue-800 font-medium">Reservar &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suite Areia -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/FAD6A5/4A5568?text=Su%C3%ADte+Areia" onerror="this.src='https://placehold.co/600x400/FAD6A5/4A5568?text=Su%C3%ADte+Areia'" alt="Foto da Suíte Areia, ideal para casais" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-black-700 mb-2">Suíte Areia</h3>
+                    <p class="text-gray-600 mb-4">Perfeita para casais, com decoração clara e acesso rápido à praia.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-green-600">Acomoda 2 Pessoas</span>
+                        <a href="#reservas" class="text-blue-600 hover:text-blue-800 font-medium">Reservar &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suite Sol -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-2xl">
+                <img src="https://placehold.co/600x400/FFEC99/4A5568?text=Su%C3%ADte+Sol" onerror="this.src='https://placehold.co/600x400/FFEC99/4A5568?text=Su%C3%ADte+Sol'" alt="Foto da Suíte Sol, a maior suíte" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-black-700 mb-2">Suíte Master</h3>
+                    <p class="text-gray-600 mb-4">Nossa maior suíte, excelente para grupos grandes ou duas famílias.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-green-600">Acomoda 6 Pessoas</span>
+                        <a href="#reservas" class="text-blue-600 hover:text-blue-800 font-medium">Reservar &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservas" class="bg-blue-50 py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-black-800 text-center mb-8">Faça Sua Reserva</h2>
+            <p class="text-center text-gray-600 mb-8">Verifique a disponibilidade e garanta sua suíte em tempo real.</p>
+
+            <div class="bg-white p-8 rounded-xl shadow-2xl">
+                <form id="reservation-form">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <!-- Guest Name -->
+                        <div>
+                            <label for="guestName" class="block text-sm font-medium text-gray-700 mb-1">Seu Nome Completo</label>
+                            <input type="text" id="guestName" name="guestName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        
+                        <!-- Room Type -->
+                        <div>
+                            <label for="roomType" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Suíte</label>
+                            <select id="roomType" name="roomType" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                                <option value="" disabled selected>Selecione uma suíte</option>
+                                <option value="Mar">Suíte Mar (4 Pessoas)</option>
+                                <option value="Areia">Suíte Areia (2 Pessoas)</option>
+                                <option value="Sol">Suíte Sol (6 Pessoas)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <!-- Check-in Date -->
+                        <div>
+                            <label for="checkInDate" class="block text-sm font-medium text-gray-700 mb-1">Data de Check-in</label>
+                            <input type="date" id="checkInDate" name="checkInDate" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- Check-out Date -->
+                        <div>
+                            <label for="checkOutDate" class="block text-sm font-medium text-gray-700 mb-1">Data de Check-out</label>
+                            <input type="date" id="checkOutDate" name="checkOutDate" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="reserve-button" class="w-full bg-orange-500 text-white font-bold py-3 px-4 rounded-lg shadow-md hover:bg-green-600 transition duration-300 transform hover:scale-[1.01]">
+                        Verificar e Reservar
+                    </button>
+                    
+                    <!-- Loading/Status Message -->
+                    <p id="status-message" class="mt-4 text-center font-medium"></p>
+                </form>
+
+                <!-- Reservation List Display -->
+                <div class="mt-10">
+                    <h3 class="text-xl font-bold text-green-700 mb-4 border-b pb-2">Reservas Ativas</h3>
+                    <div id="reservation-list" class="space-y-3">
+                        <p class="text-gray-500 text-center" id="loading-reservations">Carregando reservas...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Footer -->
+    <footer id="contato" class="bg-orange-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white text-center">
+            <h3 class="text-2xl font-bold mb-4">Fale com o Recanto!</h3>
+            <p class="mb-2">📍 Endereço: Rua Bento Francisco, 1416 - São miguel, Biguaçú - SC</p>
+            <p class="mb-2">📞 Telefone: (48) 99695-8608</p>
+            <p class="text-gray-400 mt-6">© 2025 Pousada Recanto dos Machados. Desenvolvido por Kahl Technologies Group.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase and Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, onSnapshot, Timestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-lite.js";
+
+        // Firebase and App ID setup (MANDATORY variables provided by Canvas)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-pousada-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db, auth;
+        let userId = 'anonymous'; // Default user ID
+        const RESERVATIONS_COLLECTION = `artifacts/${appId}/public/data/pousada_reservations`;
+
+        const statusMessage = document.getElementById('status-message');
+        const reservationForm = document.getElementById('reservation-form');
+        const reservationList = document.getElementById('reservation-list');
+        const reserveButton = document.getElementById('reserve-button');
+
+        // Helper function to convert Date objects to Firestore Timestamp
+        const dateToTimestamp = (dateString) => {
+            return Timestamp.fromDate(new Date(dateString));
+        };
+
+        // Helper function to format Timestamp for display
+        const formatDate = (timestamp) => {
+            if (!timestamp || !timestamp.toDate) return 'Data Inválida';
+            return timestamp.toDate().toLocaleDateString('pt-BR');
+        };
+
+        // --- AUTHENTICATION AND INITIALIZATION ---
+        async function initializeFirebase() {
+            if (!firebaseConfig) {
+                statusMessage.textContent = 'ERRO: Configuração do Firebase não encontrada.';
+                statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                // setLogLevel('debug'); // Enable debug logs for Firestore
+
+                // Authenticate user
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                userId = auth.currentUser ? auth.currentUser.uid : crypto.randomUUID();
+                console.log("Firebase initialized. User ID:", userId);
+                
+                // Start listening to reservations after auth is complete
+                listenToReservations();
+
+            } catch (error) {
+                console.error("Firebase Initialization or Auth Error:", error);
+                statusMessage.textContent = `ERRO de Inicialização: ${error.message}.`;
+                statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+            }
+        }
+
+        // --- REAL-TIME DATA LISTENER ---
+        function listenToReservations() {
+            if (!db) return;
+            
+            const q = query(collection(db, RESERVATIONS_COLLECTION));
+            
+            // onSnapshot provides real-time updates
+            onSnapshot(q, (snapshot) => {
+                const reservations = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    reservations.push({
+                        id: doc.id,
+                        guestName: data.guestName,
+                        roomType: data.roomType,
+                        checkIn: formatDate(data.checkIn),
+                        checkOut: formatDate(data.checkOut),
+                        reserverId: data.reserverId,
+                    });
+                });
+                
+                renderReservations(reservations);
+                document.getElementById('loading-reservations').remove(); // Remove loading message once data is received
+            }, (error) => {
+                console.error("Error listening to reservations:", error);
+                reservationList.innerHTML = `<p class="text-red-500">Erro ao carregar reservas: ${error.message}</p>`;
+            });
+        }
+
+        // --- RENDER FUNCTION ---
+        function renderReservations(reservations) {
+            reservationList.innerHTML = '';
+            if (reservations.length === 0) {
+                reservationList.innerHTML = '<p class="text-gray-500">Nenhuma reserva encontrada. Seja o primeiro!</p>';
+                return;
+            }
+
+            reservations.forEach(res => {
+                const isCurrentUser = res.reserverId === userId;
+                const reservationItem = document.createElement('div');
+                reservationItem.className = `p-4 rounded-lg shadow-sm border ${isCurrentUser ? 'bg-blue-50 border-blue-300' : 'bg-gray-50 border-gray-200'}`;
+                reservationItem.innerHTML = `
+                    <p class="font-bold text-lg text-blue-800">${res.roomType}</p>
+                    <p class="text-sm text-gray-700">Hóspede: ${isCurrentUser ? res.guestName + ' (VOCÊ)' : 'Outro Hóspede'}</p>
+                    <p class="text-sm text-gray-700">Período: ${res.checkIn} até ${res.checkOut}</p>
+                    <p class="text-xs text-gray-400 mt-1">ID Usuário: ${res.reserverId}</p>
+                `;
+                reservationList.appendChild(reservationItem);
+            });
+        }
+
+        // --- BOOKING LOGIC ---
+        reservationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!db) {
+                statusMessage.textContent = 'Erro: Firebase não inicializado. Tente recarregar.';
+                statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+                return;
+            }
+
+            reserveButton.disabled = true;
+            reserveButton.textContent = 'Verificando...';
+            statusMessage.textContent = '';
+            statusMessage.className = '';
+
+            const formData = new FormData(reservationForm);
+            const guestName = formData.get('guestName');
+            const roomType = formData.get('roomType');
+            const checkInStr = formData.get('checkInDate');
+            const checkOutStr = formData.get('checkOutDate');
+
+            const checkIn = new Date(checkInStr);
+            const checkOut = new Date(checkOutStr);
+
+            if (checkIn >= checkOut) {
+                statusMessage.textContent = 'A data de Check-out deve ser posterior à data de Check-in.';
+                statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+                reserveButton.disabled = false;
+                reserveButton.textContent = 'Verificar e Reservar';
+                return;
+            }
+            
+            // Convert to Timestamp objects for Firestore comparison
+            const checkInTimestamp = dateToTimestamp(checkInStr);
+            const checkOutTimestamp = dateToTimestamp(checkOutStr);
+            
+            // Basic availability check: check for any conflicting reservations for the same room type
+            // A conflict exists if an existing reservation's period overlaps the requested period.
+            // Simplified Logic: Existing Check-in BEFORE requested Check-out AND Existing Check-out AFTER requested Check-in
+            const conflictingReservationsQuery = query(
+                collection(db, RESERVATIONS_COLLECTION),
+                where('roomType', '==', roomType),
+                where('checkIn', '<', checkOutTimestamp),
+                where('checkOut', '>', checkInTimestamp)
+            );
+
+            try {
+                // Implementing exponential backoff for Firestore reads
+                let snapshot;
+                let attempts = 0;
+                const maxAttempts = 5;
+                while (attempts < maxAttempts) {
+                    try {
+                        snapshot = await getDocs(conflictingReservationsQuery);
+                        break; // Success
+                    } catch (error) {
+                        attempts++;
+                        if (attempts >= maxAttempts) throw error;
+                        const delay = Math.pow(2, attempts) * 1000 + Math.random() * 1000;
+                        console.warn(`Firestore read failed, retrying in ${delay / 1000}s... Attempt ${attempts}`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    }
+                }
+
+                if (snapshot.size > 0) {
+                    statusMessage.textContent = `Desculpe, a Suíte ${roomType} já está reservada para o período solicitado. Tente outras datas ou suítes.`;
+                    statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+                } else {
+                    // No conflicts found, proceed with booking
+                    const newReservation = {
+                        guestName,
+                        roomType,
+                        checkIn: checkInTimestamp,
+                        checkOut: checkOutTimestamp,
+                        reserverId: userId,
+                        timestamp: Timestamp.now()
+                    };
+                    
+                    // Implementing exponential backoff for Firestore writes
+                    attempts = 0;
+                    while (attempts < maxAttempts) {
+                        try {
+                            await addDoc(collection(db, RESERVATIONS_COLLECTION), newReservation);
+                            statusMessage.textContent = `SUCESSO! Reserva para a Suíte ${roomType} confirmada de ${formatDate(checkInTimestamp)} até ${formatDate(checkOutTimestamp)}!`;
+                            statusMessage.className = 'mt-4 text-center font-bold text-green-600';
+                            reservationForm.reset();
+                            break; // Success
+                        } catch (error) {
+                            attempts++;
+                            if (attempts >= maxAttempts) throw error;
+                            const delay = Math.pow(2, attempts) * 1000 + Math.random() * 1000;
+                            console.warn(`Firestore write failed, retrying in ${delay / 1000}s... Attempt ${attempts}`);
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                        }
+                    }
+                }
+
+            } catch (error) {
+                console.error("Booking Error:", error);
+                statusMessage.textContent = `ERRO ao processar reserva: ${error.message}. Verifique sua conexão.`;
+                statusMessage.className = 'mt-4 text-center font-bold text-red-600';
+            } finally {
+                reserveButton.disabled = false;
+                reserveButton.textContent = 'Verificar e Reservar';
+            }
+        });
+        
+        // --- UI Toggles ---
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Set minimum date for check-in to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkInDate').setAttribute('min', today);
+
+        // --- START APP ---
+        initializeFirebase();
+
+    </script>
+</body>
+</html>
